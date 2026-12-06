@@ -1,0 +1,2325 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef5f9">
+<title>Espacio de Calma</title>
+
+<style>
+/* =========================
+   1. ESTILOS GENERALES
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef5f9;
+  color: #2c3e50;
+  margin: 0;
+  line-height: 1.6;
+}
+
+nav {
+  background: white;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #2c3e50;
+  font-weight: bold;
+  font-size: 15px;
+  margin: 4px;
+  padding: 10px 17px;
+  border-radius: 22px;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.activo {
+  background: #5dade2;
+  color: white;
+}
+
+.contenedor {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.centrado {
+  text-align: center;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #2874a6;
+}
+
+h3 {
+  color: #2874a6;
+}
+
+section {
+  margin-top: 55px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.04);
+}
+
+button {
+  font-family: inherit;
+}
+
+.boton-principal {
+  background: #5dade2;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.boton-principal:hover {
+  background: #3498db;
+}
+
+.boton-secundario {
+  background: #eaf4fb;
+  color: #2874a6;
+  border: 1px solid #c5dfef;
+  padding: 10px 17px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.boton-secundario:hover {
+  background: #d6eaf8;
+}
+
+.aviso {
+  background: #d6eaf8;
+  border-left: 5px solid #5dade2;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px;
+  color: #5d6d7e;
+}
+
+/* =========================
+   2. RESPIRACIÓN
+========================= */
+
+.contenedor-circulo {
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.circulo {
+  width: 110px;
+  height: 110px;
+  background: #85c1e9;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(93,173,226,.4);
+  transition: transform 4s ease-in-out,
+              background-color 4s ease-in-out;
+}
+
+.circulo.inhalar {
+  transform: scale(1.7);
+  background: #5dade2;
+}
+
+/* =========================
+   3. EJERCICIOS
+========================= */
+
+.lista-calma label {
+  display: block;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.lista-calma input:checked + span {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+.lista-calma input {
+  accent-color: #5dade2;
+}
+
+/* =========================
+   4. HISTORIAS
+========================= */
+
+.rejilla-historias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.etiqueta-fobia {
+  display: inline-block;
+  background: #d6eaf8;
+  color: #21618c;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* =========================
+   5. CATÁLOGO
+========================= */
+
+.intro-catalogo {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+}
+
+.busqueda {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.busqueda input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #c5dfef;
+  border-radius: 14px;
+  font-size: 16px;
+  outline: none;
+  background: white;
+  color: #2c3e50;
+}
+
+.busqueda input:focus {
+  border-color: #5dade2;
+}
+
+.resultados {
+  background: white;
+  border-radius: 12px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.resultado {
+  display: block;
+  width: 100%;
+  padding: 13px 17px;
+  border: none;
+  border-bottom: 1px solid #edf2f5;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+.resultado:hover {
+  background: #eaf4fb;
+}
+
+.resultado small {
+  display: block;
+  color: #7f8c8d;
+}
+
+.mapa {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.04);
+  text-align: center;
+}
+
+.nodo-raiz {
+  display: inline-block;
+  background: #2874a6;
+  color: white;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.categoria {
+  background: #eaf4fb;
+  color: #21618c;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  padding: 17px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.categoria:hover,
+.categoria.seleccionada {
+  border-color: #5dade2;
+  background: #d6eaf8;
+}
+
+.categoria small {
+  display: block;
+  font-weight: normal;
+  margin-top: 5px;
+  color: #5d6d7e;
+}
+
+.ramas {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e4edf3;
+}
+
+.ramas h3 {
+  margin-bottom: 15px;
+}
+
+.rama {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  margin: 10px auto;
+  background: white;
+  border: 1px solid #c5dfef;
+  border-radius: 12px;
+  padding: 13px;
+  color: #2c3e50;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rama:hover {
+  background: #eaf4fb;
+  border-color: #5dade2;
+}
+
+.rama strong {
+  color: #2874a6;
+}
+
+.rama small {
+  display: block;
+  color: #7f8c8d;
+}
+
+.migas {
+  margin: 15px 0;
+  color: #6c8495;
+  font-size: 14px;
+}
+
+.migas button {
+  background: none;
+  border: none;
+  color: #2874a6;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ficha {
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.ficha h2 {
+  text-align: left;
+  margin-top: 0;
+}
+
+.ficha-seccion {
+  border-top: 1px solid #edf2f5;
+  padding: 13px 0;
+}
+
+.ficha-seccion h3 {
+  margin-bottom: 5px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #eaf4fb;
+  color: #2874a6;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.vacio {
+  color: #7f8c8d;
+  padding: 15px;
+  text-align: center;
+}
+
+/* =========================
+   6. AYUDA
+========================= */
+
+.telefono {
+  display: inline-block;
+  background: #5dade2;
+  color: white;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 15px;
+}
+
+/* =========================
+   7. MÓVILES
+========================= */
+
+@media(max-width:600px) {
+  nav {
+    padding: 9px 4px;
+  }
+
+  nav button {
+    font-size: 13px;
+    margin: 2px;
+    padding: 9px 10px;
+  }
+
+  .contenedor {
+    padding: 25px 14px;
+  }
+
+  .mapa {
+    padding: 15px;
+  }
+
+  .categorias {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .categoria {
+    padding: 13px 7px;
+    font-size: 13px;
+  }
+
+  .ficha {
+    padding: 18px;
+  }
+}
+.exposicion-aviso { background:#f4f8fb; border-left:4px solid #5dade2; padding:12px 15px; border-radius:8px; margin:14px 0; }
+.exposicion-lista { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin:14px 0; }
+.exposicion-nivel { border:1px solid #d8e7f0; border-radius:12px; padding:13px; background:#fbfdff; }
+.exposicion-nivel h4 { margin:8px 0 5px; color:#21618c; }
+.exposicion-nivel p { margin:0; font-size:14px; }
+.exposicion-porcentaje { font-weight:bold; color:#21618c; }
+.exposicion-pista { height:7px; background:#e5edf2; border-radius:8px; overflow:hidden; margin-top:7px; }
+.exposicion-pista span { display:block; height:100%; background:#5dade2; border-radius:8px; }
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVEGACIÓN
+========================= -->
+
+<nav>
+  <button id="btn-inicio" class="activo"
+    onclick="cambiarVista('inicio')">
+    Inicio y Calma
+  </button>
+
+  <button id="btn-catalogo"
+    onclick="cambiarVista('catalogo')">
+    Catálogo de fobias
+  </button>
+
+  <button id="btn-ayuda"
+    onclick="cambiarVista('ayuda')">
+    Ayuda Oficial
+  </button>
+</nav>
+
+
+<!-- =========================
+     VISTA INICIO
+========================= -->
+
+<div id="vista-inicio" class="contenedor">
+
+  <div class="centrado">
+    <h1>Respira, estás a salvo</h1>
+
+    <p>
+      Sigue el ritmo del círculo para acompañar
+      tu respiración poco a poco.
+    </p>
+
+    <div class="contenedor-circulo">
+      <div id="circulo" class="circulo">Listo</div>
+    </div>
+
+    <button id="boton-calma"
+      class="boton-principal"
+      onclick="alternarRespiracion()">
+      Empezar ejercicio
+    </button>
+  </div>
+
+  <section>
+    <h2>Más técnicas para volver al presente</h2>
+
+    <div class="tarjeta lista-calma">
+      <h3>Técnica 5-4-3-2-1</h3>
+
+      <p>
+        Si notas ansiedad, puedes probar a prestar
+        atención a tu entorno:
+      </p>
+
+      <label>
+        <input type="checkbox">
+        <span><strong>5 cosas que puedas ver</strong>
+        a tu alrededor.</span>
+      </label>
+
+      <label>
+        <input type="checkbox">
+        <span><strong>4 cosas que puedas tocar</strong>
+        cerca de ti.</span>
+      </label>
+
+      <label>
+        <input type="checkbox">
+        <span><strong>3 sonidos que puedas escuchar.</strong></span>
+      </label>
+
+      <label>
+        <input type="checkbox">
+        <span><strong>2 olores que puedas percibir.</strong></span>
+      </label>
+
+      <label>
+        <input type="checkbox">
+        <span><strong>1 cosa que puedas saborear.</strong></span>
+      </label>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Relajación de hombros y mandíbula</h3>
+
+      <p>
+        Cuando sentimos tensión podemos notarla
+        en los hombros y la mandíbula. Prueba a
+        bajar los hombros suavemente y separar
+        ligeramente los dientes, sin forzar.
+      </p>
+    </div>
+  </section>
+
+
+  <section class="centrado">
+    <h2>Explora el catálogo de fobias</h2>
+    <p>
+      Descubre diferentes tipos de fobias,
+      sus características y dónde encontrar información.
+    </p>
+    <button class="boton-principal"
+      onclick="cambiarVista('catalogo')">
+      Explorar catálogo
+    </button>
+  </section>
+
+</div>
+
+
+<!-- =========================
+     VISTA CATÁLOGO
+========================= -->
+
+<div id="vista-catalogo" class="contenedor oculto">
+
+  <div class="intro-catalogo">
+    <h1>Catálogo de fobias</h1>
+
+    <p>
+      Explora las diferentes categorías y descubre
+      información sobre distintos tipos de fobias.
+    </p>
+  </div>
+
+  <!-- BUSCADOR -->
+
+  <div class="busqueda">
+    <input
+      type="search"
+      id="buscador"
+      placeholder="Buscar una fobia... Ej. aracnofobia"
+      autocomplete="off"
+      oninput="buscarFobias()"
+      aria-label="Buscar fobias"
+    >
+
+    <div id="resultados" class="resultados oculto"></div>
+  </div>
+
+  <!-- MAPA MENTAL -->
+
+  <div class="mapa">
+
+    <h2>Mapa mental</h2>
+
+    <p>
+      Pulsa una categoría para descubrir sus ramas.
+    </p>
+
+    <div class="nodo-raiz">
+      Fobias
+    </div>
+
+    <div id="categorias" class="categorias"></div>
+
+    <div id="ramas" class="ramas oculto"></div>
+
+  </div>
+
+  <!-- FICHA INDIVIDUAL -->
+
+  <div id="ficha" class="ficha oculto"></div>
+
+</div>
+
+
+<!-- =========================
+     VISTA AYUDA
+========================= -->
+
+<div id="vista-ayuda" class="contenedor oculto">
+
+  <h1>Recursos y Ayuda Oficial</h1>
+
+  <div class="aviso">
+    <strong>Nota importante:</strong>
+    Esta web tiene fines educativos.
+    Sus ejercicios no sustituyen una evaluación
+    ni un tratamiento psicológico.
+    Si el miedo limita tu vida diaria,
+    puedes hablar con un profesional sanitario.
+  </div>
+
+  <div class="tarjeta">
+    <h3>1. Tu Centro de Salud</h3>
+    <p>
+      Puedes hablar con tu médico de familia
+      y explicarle cómo te afecta el miedo.
+      Podrá orientarte sobre los recursos
+      sanitarios disponibles.
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <h3>2. Atención psicológica</h3>
+    <p>
+      Los profesionales de psicología pueden
+      evaluar las dificultades y explicar
+      las opciones de tratamiento adecuadas.
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <h3>3. Teléfono de la Esperanza</h3>
+    <p>
+      Ofrece escucha y orientación emocional.
+      Comprueba sus servicios y disponibilidad
+      antes de utilizarlo.
+    </p>
+    <span class="telefono">717 003 717</span>
+  </div>
+
+  <div class="tarjeta">
+    <h3>4. Emergencias</h3>
+    <p>
+      Si existe una emergencia que requiere
+      atención inmediata, llama al servicio
+      de emergencias.
+    </p>
+    <span class="telefono">112</span>
+  </div>
+
+</div>
+
+
+<footer>
+  Espacio de Calma · Proyecto educativo y de información.
+  <br>
+  La información de esta web es educativa y no sustituye los recursos de Ayuda.
+</footer>
+
+
+<script>
+
+/* =========================
+   1. NAVEGACIÓN
+========================= */
+
+let activo = false;
+let intervalo = null;
+
+function cambiarVista(vista) {
+
+  const vistas = ['inicio', 'catalogo', 'ayuda'];
+
+  vistas.forEach(nombre => {
+    document.getElementById('vista-' + nombre)
+      .classList.add('oculto');
+
+    document.getElementById('btn-' + nombre)
+      .classList.remove('activo');
+  });
+
+  document.getElementById('vista-' + vista)
+    .classList.remove('oculto');
+
+  document.getElementById('btn-' + vista)
+    .classList.add('activo');
+
+  if (vista !== 'inicio' && activo) {
+    alternarRespiracion();
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+
+/* =========================
+   2. RESPIRACIÓN
+========================= */
+
+const circulo = document.getElementById('circulo');
+const boton = document.getElementById('boton-calma');
+
+function alternarRespiracion() {
+
+  if (!activo) {
+
+    activo = true;
+    boton.textContent = 'Detener ejercicio';
+
+    iniciarCiclo();
+
+  } else {
+
+    activo = false;
+    boton.textContent = 'Empezar ejercicio';
+
+    clearInterval(intervalo);
+
+    circulo.classList.remove('inhalar');
+    circulo.textContent = 'Listo';
+  }
+}
+
+function iniciarCiclo() {
+
+  let inhalando = true;
+
+  circulo.classList.add('inhalar');
+  circulo.textContent = 'Inhala...';
+
+  intervalo = setInterval(() => {
+
+    if (inhalando) {
+
+      circulo.classList.remove('inhalar');
+      circulo.textContent = 'Exhala...';
+
+      inhalando = false;
+
+    } else {
+
+      circulo.classList.add('inhalar');
+      circulo.textContent = 'Inhala...';
+
+      inhalando = true;
+    }
+
+  }, 4000);
+}
+
+
+/* =========================
+   3. BASE DE DATOS DE FOBIAS
+========================= */
+  
+
+const nivelesOrientacion = [
+  { nivel: 1, titulo: "Conocer", descripcion: "Leer una explicación sencilla sobre el miedo, sin obligación de hacer nada más." },
+  { nivel: 2, titulo: "Ponerlo en palabras", descripcion: "Anotar qué situaciones generan inquietud y qué cosas ayudan a sentirse más tranquilo." },
+  { nivel: 3, titulo: "Explorar con imaginación", descripcion: "Pensar o dibujar una situación brevemente y parar si deja de resultar cómoda." },
+  { nivel: 4, titulo: "Elegir una idea segura", descripcion: "Probar una actividad informativa o cotidiana, opcional y de bajo riesgo." },
+  { nivel: 5, titulo: "Decidir qué te sirve", descripcion: "Repetir una actividad cómoda, cambiarla o dejarla. No hay que completar todos los niveles." }
+];
+
+function crearFobia(nombre, tecnico, categoria, definicion, manifestaciones, contexto, sinonimos, ayuda) {
+  return {
+    nombre,
+    nombreTecnico: tecnico,
+    categoria,
+    definicion,
+    manifestaciones,
+    contexto,
+    sinonimos,
+    ayuda,
+    niveles: nivelesOrientacion
+  };
+}
+
+const catalogo = {
+  animales: {
+    nombre: "Animales",
+    descripcion: "Miedos relacionados con animales de diferentes tipos.",
+    ramas: {
+      mamiferos: {
+        nombre: "Mamíferos",
+        fobias: {
+          cinofobia: Object.assign(crearFobia("Miedo a los perros", "Cinofobia", "Animales", "Miedo intenso o persistente relacionado con los perros.", "Puede aparecer al verlos, escucharlos o acercarse a ellos.", "Puede estar relacionado con experiencias anteriores o con la percepción de peligro.", ["perros", "perro", "cachorros"], "Comprender qué situaciones generan el miedo puede ayudar a identificar las necesidades de apoyo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar un perro usando solo formas geométricas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Elegir entre varias fotos la que resulte menos incómoda y describirla."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una escena breve de un perro tranquilo en una película."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre perros; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre perros. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          ailurofobia: Object.assign(crearFobia("Miedo a los gatos", "Ailurofobia", "Animales", "Miedo intenso relacionado con los gatos.", "Puede aparecer al encontrarse con un gato o al anticipar su presencia.", "Puede relacionarse con experiencias desagradables o con el temor a sus movimientos.", ["gatos", "gato", "felinos"], "Es útil identificar qué aspectos concretos generan inquietud."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer un cuento ilustrado donde aparezca un gato."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotos de gatos dormidos o jugando."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo corto de un gato en casa."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre gatos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre gatos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          equinofobia: Object.assign(crearFobia("Miedo a los caballos", "Equinofobia", "Animales", "Miedo relacionado con los caballos.", "Puede aparecer al verlos, acercarse a ellos o montarlos.", "Puede estar relacionado con su tamaño o con experiencias previas.", ["caballos", "caballo", "yeguas"], "Conviene comprender qué situaciones concretas producen temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Reconocer un caballo en una colección de dibujos de animales."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotografías de caballos en un campo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de caballos caminando con sus cuidadores."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre caballos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre caballos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          musofobia: Object.assign(crearFobia("Miedo a los ratones", "Musofobia", "Animales", "Miedo intenso relacionado con ratones y, en ocasiones, otros roedores.", "Puede aparecer al verlos o pensar que pueden encontrarse cerca.", "Puede estar relacionado con su aspecto o sus movimientos.", ["ratones", "ratas", "roedores"], "Reconocer los desencadenantes permite comprender mejor el miedo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un dibujo de un ratón de caricatura."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Comparar ilustraciones de ratones reales y caricaturescos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Leer una página de una enciclopedia infantil sobre ratones."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre ratones; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre ratones. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          bovinofobia: Object.assign(crearFobia("Miedo a las vacas", "Bovinofobia", "Animales", "Miedo relacionado con las vacas y otros animales bovinos.", "Puede aparecer al encontrarse cerca de estos animales.", "Puede estar relacionado con su tamaño o comportamiento.", ["vacas", "toros", "bovinos"], "Identificar las situaciones que provocan inquietud puede ser un primer paso."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de vacas te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja vacas o lee una descripción breve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de vacas que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre vacas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre vacas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      insectos: {
+        nombre: "Insectos y arácnidos",
+        fobias: {
+          aracnofobia: Object.assign(crearFobia("Miedo a las arañas", "Aracnofobia", "Animales", "Miedo intenso relacionado con las arañas.", "Puede aparecer al ver una araña, encontrar una telaraña o pensar que hay una cerca.", "Es uno de los miedos específicos más conocidos.", ["arañas", "araña", "telarañas"], "Comprender qué características de las arañas provocan temor puede ayudar a explicarlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer un poema o relato breve donde aparezca una araña."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración estilizada de una araña."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Examinar una foto ampliada de una araña pequeña en una pantalla."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre arañas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre arañas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          entomofobia: Object.assign(crearFobia("Miedo a los insectos", "Entomofobia", "Animales", "Miedo relacionado con los insectos en general.", "Puede aparecer al ver insectos o al pensar que pueden acercarse.", "Puede abarcar distintos tipos de insectos.", ["insectos", "bichos", "escarabajos"], "Conviene identificar qué insectos provocan el miedo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de insectos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja insectos o lee una descripción breve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de insectos que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre insectos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre insectos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          apifobia: Object.assign(crearFobia("Miedo a las abejas", "Apifobia", "Animales", "Miedo relacionado con las abejas.", "Puede aparecer al escuchar su zumbido o encontrarse con ellas.", "Puede estar relacionado con el temor a las picaduras.", ["abejas", "abeja", "picaduras"], "Distinguir entre el peligro real y el temor anticipado puede ser útil."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar una abeja con los colores que se suelen asociar con ella."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una infografía sobre cómo produce miel."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Escuchar una grabación de zumbidos a volumen bajo."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre abejas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre abejas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          sphexofobia: Object.assign(crearFobia("Miedo a las avispas", "Esfecsofobia", "Animales", "Miedo relacionado con las avispas.", "Puede aparecer al verlas o escuchar su zumbido.", "Puede estar relacionado con el temor a sus picaduras.", ["avispas", "avispa"], "Identificar los desencadenantes concretos ayuda a comprender la experiencia."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Identificar una avispa en una ilustración junto a otros insectos."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Leer una ficha que explique en qué se diferencia de una abeja."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de avispas en un entorno natural, grabado a distancia."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre avispas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre avispas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          myrmecofobia: Object.assign(crearFobia("Miedo a las hormigas", "Mirmecofobia", "Animales", "Miedo relacionado con las hormigas.", "Puede aparecer al encontrarlas en el entorno o al pensar en ellas.", "Puede centrarse en determinadas especies o situaciones.", ["hormigas", "hormiga"], "Es importante distinguir entre una aversión y un miedo que interfiere en la vida cotidiana."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Seguir con el dedo el recorrido de hormigas en una ilustración."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Resolver un laberinto de papel con una hormiga como personaje."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una cámara rápida de una colonia."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre hormigas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre hormigas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      animales_marinos: {
+        nombre: "Animales marinos",
+        fobias: {
+          selacofobia: Object.assign(crearFobia("Miedo a los tiburones", "Selacofobia", "Animales", "Miedo relacionado con los tiburones.", "Puede aparecer al pensar en ellos, ver imágenes o encontrarse en el mar.", "Puede estar relacionado con la percepción de peligro.", ["tiburones", "tiburón", "escualos"], "Conviene comprender qué situaciones o pensamientos generan el temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una ficha sobre una especie de tiburón, sin imágenes."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración de un tiburón."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación científica de tiburones nadando."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre tiburones; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre tiburones. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          ictiofobia: Object.assign(crearFobia("Miedo a los peces", "Ictiofobia", "Animales", "Miedo relacionado con los peces.", "Puede aparecer al ver peces en acuarios, imágenes o espacios naturales.", "Puede centrarse en su aspecto o movimiento.", ["peces", "pez", "pescados"], "Identificar qué características provocan el miedo ayuda a describirlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Colorear un dibujo de un pez."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotos de peces de acuario."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de peces nadando en un tanque."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre peces; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre peces. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          cetafobia: Object.assign(crearFobia("Miedo a las ballenas", "Cetafobia", "Animales", "Miedo relacionado con las ballenas y otros grandes cetáceos.", "Puede aparecer al ver imágenes o encontrarse cerca de ellos.", "Puede relacionarse con su gran tamaño.", ["ballenas", "ballena", "cetáceos"], "Es útil reconocer si el miedo se relaciona con el tamaño o con el entorno marino."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de ballenas te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja ballenas o lee una descripción breve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de ballenas que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre ballenas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre ballenas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          octofobia: Object.assign(crearFobia("Miedo a los pulpos", "Octofobia", "Animales", "Miedo relacionado con los pulpos.", "Puede aparecer al verlos o pensar en su aspecto y movimiento.", "Puede centrarse en sus tentáculos o su apariencia.", ["pulpos", "pulpo"], "Identificar el elemento concreto que produce inquietud permite comprender mejor el miedo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de pulpos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja pulpos o lee una descripción breve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de pulpos que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre pulpos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre pulpos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          medusofobia: Object.assign(crearFobia("Miedo a las medusas", "Medusofobia", "Animales", "Miedo relacionado con las medusas.", "Puede aparecer al nadar en el mar o al pensar en encontrarlas.", "Puede estar relacionado con el temor a sus picaduras.", ["medusas", "medusa"], "Conviene diferenciar la precaución razonable del miedo que limita actividades."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un dibujo sencillo de una medusa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Leer cómo se desplaza en el agua."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de medusas en un acuario."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre medusas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre medusas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      reptiles: {
+        nombre: "Reptiles y anfibios",
+        fobias: {
+          ofidiofobia: Object.assign(crearFobia("Miedo a las serpientes", "Ofidiofobia", "Animales", "Miedo relacionado con las serpientes.", "Puede aparecer al verlas, encontrarse con ellas o ver imágenes.", "Puede estar relacionado con la percepción de peligro.", ["serpientes", "serpiente", "culebras"], "Comprender el origen y los desencadenantes del miedo puede ser útil."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una historia donde una serpiente sea un personaje."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una serpiente de dibujos animados."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Identificar distintas serpientes en un póster ilustrado."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre serpientes; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre serpientes. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          batracofobia: Object.assign(crearFobia("Miedo a las ranas y sapos", "Batracofobia", "Animales", "Miedo relacionado con ranas y sapos.", "Puede aparecer al encontrarlos o ver imágenes.", "Puede centrarse en su aspecto o movimiento.", ["ranas", "sapos", "anfibios"], "Es útil concretar qué animales o situaciones provocan temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escuchar una canción infantil sobre ranas o leer su letra."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una ilustración de una rana."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de renacuajos en un estanque."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre ranas y sapos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre ranas y sapos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          sauriofobia: Object.assign(crearFobia("Miedo a los lagartos", "Sauriofobia", "Animales", "Miedo relacionado con lagartos y otros saurios.", "Puede aparecer al verlos o encontrarse cerca de ellos.", "Puede centrarse en su movimiento o apariencia.", ["lagartos", "lagartijas", "reptiles"], "Reconocer los desencadenantes ayuda a describir la experiencia."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Hacer un rompecabezas con la imagen de un lagarto."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un dibujo de un lagarto tomando el sol."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Leer una ficha sobre cómo se camuflan."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre lagartos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre lagartos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          crocodilofobia: Object.assign(crearFobia("Miedo a los cocodrilos", "Crocodilofobia", "Animales", "Miedo relacionado con los cocodrilos.", "Puede aparecer al verlos o pensar en ellos.", "Puede estar relacionado con su apariencia y percepción de peligro.", ["cocodrilos", "cocodrilo", "caimanes"], "Conviene distinguir el temor ante un peligro real de la preocupación anticipada."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de cocodrilos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja cocodrilos o lee una descripción breve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de cocodrilos que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre cocodrilos; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre cocodrilos. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      aves: {
+        nombre: "Aves",
+        fobias: {
+          ornitofobia: Object.assign(crearFobia("Miedo a las aves", "Ornitofobia", "Animales", "Miedo relacionado con las aves en general.", "Puede aparecer al ver aves volando, acercándose o posándose cerca.", "Puede abarcar diferentes especies.", ["aves", "pájaros", "pajaros"], "Identificar qué aves o comportamientos generan temor puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Completar una sopa de letras con nombres de aves."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Elegir un ave favorita entre ilustraciones."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Escuchar cantos de aves grabados a volumen bajo."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre aves; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre aves. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          columbofobia: Object.assign(crearFobia("Miedo a las palomas", "Columbofobia", "Animales", "Miedo relacionado con las palomas.", "Puede aparecer en plazas, parques o lugares donde se concentran.", "Puede estar relacionado con su proximidad o movimiento.", ["palomas", "paloma"], "Es útil reconocer qué situaciones cotidianas producen inquietud."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar una foto de una paloma en una plaza vacía."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver un vídeo de palomas desde lejos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Dibujar una plaza y ubicar las palomas en el extremo opuesto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre palomas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre palomas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          gallinofobia: Object.assign(crearFobia("Miedo a las gallinas", "Alektorofobia", "Animales", "Miedo relacionado con las gallinas.", "Puede aparecer al acercarse a ellas o encontrarlas en una granja.", "Puede estar relacionado con sus movimientos o sonidos.", ["gallinas", "gallos", "gallina"], "Comprender qué aspecto produce temor permite describirlo mejor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar una ilustración de una gallina y sus pollitos."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Leer cómo viven en una granja."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de gallinas dentro de un corral."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una secuencia de fotos o un vídeo corto y tranquilo sobre gallinas; controla tú la pausa."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un documental o cámara de naturaleza más largo sobre gallinas. No te acerques, toques ni alimentes animales por tu cuenta."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  naturaleza: {
+    nombre: "Naturaleza y fenómenos naturales",
+    descripcion: "Miedos relacionados con el entorno natural y sus fenómenos.",
+    ramas: {
+      alturas: {
+        nombre: "Alturas y desniveles",
+        fobias: {
+          acrofobia: Object.assign(crearFobia("Miedo a las alturas", "Acrofobia", "Naturaleza", "Miedo intenso relacionado con las alturas.", "Puede aparecer en balcones, puentes, miradores o lugares elevados.", "Puede producir inseguridad al encontrarse en altura.", ["alturas", "altura", "precipicios", "vértigo"], "Es importante distinguir el miedo a las alturas de otros problemas de equilibrio."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar una ciudad con edificios de distintas alturas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una foto de rascacielos desde la calle."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Explorar un modelo digital de una ciudad."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con alturas desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre alturas. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          batmofobia: Object.assign(crearFobia("Miedo a las escaleras y pendientes", "Batmofobia", "Naturaleza", "Miedo relacionado con escaleras, pendientes o desniveles.", "Puede aparecer al subir o bajar determinados lugares.", "Puede relacionarse con el temor a perder el equilibrio.", ["escaleras", "pendientes", "desniveles"], "Identificar las situaciones concretas permite comprender mejor la dificultad."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Ver una animación que muestre cómo se mueven."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una escalera mecánica apagada en una fotografía."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Observar una desde una distancia cómoda en un centro comercial."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con escaleras y pendientes desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre escaleras y pendientes. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          gefirofobia: Object.assign(crearFobia("Miedo a cruzar puentes", "Gefirofobia", "Naturaleza", "Miedo relacionado con cruzar puentes.", "Puede aparecer al atravesar puentes elevados o largos.", "Puede estar relacionado con la altura o la sensación de exposición.", ["puentes", "cruzar puentes"], "Conviene reconocer qué características del puente provocan temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Ver un mapa de un puente peatonal."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una foto del puente desde la calle."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Seguir con una visita virtual el recorrido por la acera."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con cruzar puentes desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre cruzar puentes. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      mar_y_agua: {
+        nombre: "Mar y agua",
+        fobias: {
+          talasofobia: Object.assign(crearFobia("Miedo al mar profundo", "Talasofobia", "Naturaleza", "Miedo relacionado con el mar profundo y sus grandes extensiones.", "Puede aparecer al nadar, navegar o contemplar aguas profundas.", "Puede relacionarse con la profundidad, la inmensidad o lo desconocido.", ["mar profundo", "océano", "oceanos", "agua profunda"], "Es útil identificar si el temor se centra en la profundidad, la distancia o la falta de visibilidad."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un mapa que muestre la costa y el océano."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una foto del mar tomada desde tierra."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un documental de navegación filmado desde una embarcación."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con mar profundo desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre mar profundo. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          hidrofobia: Object.assign(crearFobia("Miedo al agua", "Hidrofobia", "Naturaleza", "Término que puede describir miedo al agua en determinados contextos.", "Puede aparecer ante piscinas, lagos o grandes cantidades de agua.", "El término también tiene usos médicos distintos, por lo que no debe interpretarse automáticamente como una fobia.", ["agua", "piscinas", "lagos"], "Conviene describir las situaciones concretas y no utilizar el término como diagnóstico."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un plano de una piscina que marque la profundidad."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una foto de una piscina vacía."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de una piscina desde la grada."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con agua desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre agua. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          limnofobia: Object.assign(crearFobia("Miedo a los lagos", "Limnofobia", "Naturaleza", "Miedo relacionado con los lagos.", "Puede aparecer al acercarse a lagos o contemplar sus aguas.", "Puede estar relacionado con la profundidad o la falta de visibilidad.", ["lagos", "lago", "lagunas"], "Identificar qué características del entorno producen inquietud puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar un lago con la orilla claramente marcada."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una foto de un lago desde un mirador."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de un lago desde la perspectiva de la orilla."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con lagos desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre lagos. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      clima: {
+        nombre: "Clima y fenómenos atmosféricos",
+        fobias: {
+          astrafobia: Object.assign(crearFobia("Miedo a los truenos y relámpagos", "Astrafobia", "Naturaleza", "Miedo intenso relacionado con tormentas, truenos y relámpagos.", "Puede aparecer al escuchar truenos o ver relámpagos.", "Puede relacionarse con el ruido, la imprevisibilidad o el peligro percibido.", ["tormentas", "truenos", "relámpagos", "rayos"], "Comprender qué parte de las tormentas provoca temor permite describirlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una explicación de cómo se produce un trueno."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una animación de una tormenta sin sonido."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Escuchar una grabación breve de truenos a volumen bajo."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con truenos y relámpagos desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre truenos y relámpagos. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          anemofobia: Object.assign(crearFobia("Miedo al viento", "Anemofobia", "Naturaleza", "Miedo relacionado con el viento.", "Puede aparecer durante días de viento fuerte o al escuchar sus sonidos.", "Puede relacionarse con la sensación de pérdida de control.", ["viento", "vendavales", "aire fuerte"], "Conviene identificar qué situaciones relacionadas con el viento generan miedo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer cómo se produce el viento."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una animación de árboles moviéndose."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Escuchar una grabación suave de viento."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con viento desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre viento. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          ombrofobia: Object.assign(crearFobia("Miedo a la lluvia", "Ombrofobia", "Naturaleza", "Miedo relacionado con la lluvia.", "Puede aparecer al llover o ante la previsión de lluvia.", "Puede relacionarse con experiencias anteriores o con determinados sonidos.", ["lluvia", "llover", "tormentas de lluvia"], "Es útil reconocer si el temor se relaciona con el sonido, la intensidad o sus consecuencias."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Anota qué detalle de lluvia te preocupa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja o lee una explicación sencilla de lluvia."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de lluvia."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con lluvia desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre lluvia. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          quionofobia: Object.assign(crearFobia("Miedo a la nieve", "Quionofobia", "Naturaleza", "Miedo relacionado con la nieve.", "Puede aparecer al ver nieve o encontrarse en entornos nevados.", "Puede relacionarse con el frío o con las condiciones del entorno.", ["nieve", "nevadas", "hielo"], "Identificar qué aspecto del entorno nevado produce temor puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Anota qué detalle de nieve te preocupa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja o lee una explicación sencilla de nieve."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral de nieve."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con nieve desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre nieve. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      oscuridad_y_entorno: {
+        nombre: "Oscuridad y entornos naturales",
+        fobias: {
+          nictofobia: Object.assign(crearFobia("Miedo a la oscuridad", "Nictofobia", "Naturaleza", "Miedo intenso relacionado con la oscuridad.", "Puede aparecer al estar en habitaciones oscuras o salir de noche.", "Puede relacionarse con la incertidumbre o con lo que no se puede ver.", ["oscuridad", "oscuras", "noche", "sin luz"], "Es útil comprender qué pensamientos o situaciones acompañan al miedo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una historia ambientada de noche con una luz encendida."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración nocturna con detalles visibles."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una película breve de noche durante el día."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con oscuridad desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre oscuridad. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          ceraunofobia: Object.assign(crearFobia("Miedo a los rayos", "Ceraunofobia", "Naturaleza", "Miedo relacionado con los rayos y las descargas eléctricas de las tormentas.", "Puede aparecer al observar relámpagos o escuchar previsiones de tormenta.", "Puede solaparse con el miedo general a las tormentas.", ["rayos", "relámpagos", "descargas eléctricas"], "Reconocer qué elementos generan temor ayuda a comprenderlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un dibujo que explique cómo se forma un rayo."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver fotografías de rayos tomadas desde un lugar seguro."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación de rayos y nubes."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora una animación, mapa o vídeo virtual relacionado con rayos desde un lugar interior seguro."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige un vídeo educativo o recorrido virtual más largo sobre rayos. No subas a alturas, te acerques a bordes, entres al agua ni salgas con mal tiempo como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  transportes: {
+    nombre: "Transportes y desplazamientos",
+    descripcion: "Miedos relacionados con viajar y utilizar medios de transporte.",
+    ramas: {
+      aire: {
+        nombre: "Transporte aéreo",
+        fobias: {
+          aerofobia: Object.assign(crearFobia("Miedo a volar", "Aerofobia", "Transportes", "Miedo intenso relacionado con viajar en avión.", "Puede aparecer al reservar un vuelo, llegar al aeropuerto o durante el viaje.", "Puede relacionarse con la altura, la falta de control o la anticipación.", ["aviones", "volar", "vuelos", "aeropuerto"], "Comprender qué momento del viaje genera más inquietud puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar las partes principales de un avión."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotos de una cabina vacía."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de un vuelo desde la ventana, sin sonidos fuertes."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con volar, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con volar. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoDespegar: Object.assign(crearFobia("Miedo al despegue", "Miedo específico al despegue", "Transportes", "Temor centrado en el momento en que un avión despega.", "Puede aparecer especialmente durante los momentos iniciales del vuelo.", "Es una descripción de una situación concreta, no un diagnóstico independiente.", ["despegue", "despegar", "avión al despegar"], "Identificar el momento exacto que genera temor permite explicarlo mejor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibuja un avión y marca la parte que se relaciona con el despegue."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mira fotos de un avión en la pista antes de despegar."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ve una secuencia breve de un despegue filmada desde una pantalla, sin sonidos fuertes."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un vídeo explicativo del despegue, con opción de pausarlo."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira un vídeo completo de despegue y ascenso. No necesitas viajar para completar esta escala."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      carretera: {
+        nombre: "Coches y carretera",
+        fobias: {
+          amaxofobia: Object.assign(crearFobia("Miedo a conducir", "Amaxofobia", "Transportes", "Miedo intenso relacionado con conducir vehículos.", "Puede aparecer al conducir, pensar en hacerlo o circular por determinadas vías.", "Puede relacionarse con accidentes, inseguridad o temor a perder el control.", ["conducir", "coche", "carretera", "autopista"], "Conviene identificar las situaciones concretas que generan dificultad."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer las señales básicas de tráfico."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Identificar señales en un juego o simulador."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo educativo desde el asiento de un conductor."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con conducir, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con conducir. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoPasajero: Object.assign(crearFobia("Miedo a viajar en coche como pasajero", "Miedo situacional a viajar en coche", "Transportes", "Temor relacionado con viajar en un coche conducido por otra persona.", "Puede aparecer durante trayectos o al anticipar un viaje.", "Puede estar relacionado con la falta de control o experiencias anteriores.", ["pasajero", "viajar en coche", "copiloto"], "Es útil distinguir si el miedo aparece al conducir o al viajar como pasajero."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar el trayecto previsto en un mapa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotos del interior de un coche o autobús vacío."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una grabación de un viaje corto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con viajar en coche como pasajero, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con viajar en coche como pasajero. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoAccidente: Object.assign(crearFobia("Miedo a sufrir un accidente de tráfico", "Miedo situacional a los accidentes", "Transportes", "Preocupación intensa relacionada con la posibilidad de sufrir un accidente de tráfico.", "Puede aparecer al viajar o pensar en desplazamientos.", "Puede relacionarse con experiencias anteriores o pensamientos anticipatorios.", ["accidentes", "choques", "accidente de coche"], "Si limita los desplazamientos, anota qué parte te preocupa y consulta la sección Ayuda si necesitas más apoyo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué parte de sufrir un accidente de tráfico te preocupa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mira un mapa o plano relacionado con sufrir un accidente de tráfico."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Observa una foto neutral del vehículo o del trayecto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con sufrir un accidente de tráfico, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con sufrir un accidente de tráfico. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      transporte_mar: {
+        nombre: "Barcos y transporte marítimo",
+        fobias: {
+          nautofobia: Object.assign(crearFobia("Miedo a navegar", "Nautofobia", "Transportes", "Término utilizado para describir miedo relacionado con los barcos o la navegación.", "Puede aparecer al subir a un barco o anticipar un trayecto marítimo.", "Puede relacionarse con el mar, el movimiento o la sensación de aislamiento.", ["barcos", "navegar", "barco", "ferry"], "Conviene concretar si el miedo se relaciona con el barco, el mar o el movimiento."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer cómo funciona un barco de pasajeros."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un plano de una cubierta."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un recorrido virtual por un ferry."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con navegar, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con navegar. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoMareo: Object.assign(crearFobia("Miedo a marearse en un barco", "Temor situacional al mareo", "Transportes", "Temor anticipatorio a experimentar mareo durante una travesía.", "Puede aparecer antes de subir al barco o durante el trayecto.", "No siempre constituye una fobia; puede relacionarse con experiencias de mareo.", ["mareo", "marearse", "mareo en barco"], "Es importante diferenciar el temor al mareo del mareo físico."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer cómo funciona un barco de pasajeros."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un plano de una cubierta."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un recorrido virtual por un ferry."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con marearse en un barco, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con marearse en un barco. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      transporte_publico: {
+        nombre: "Transporte público",
+        fobias: {
+          miedoMetro: Object.assign(crearFobia("Miedo a viajar en metro", "Miedo situacional al metro", "Transportes", "Temor relacionado con utilizar el metro.", "Puede aparecer en estaciones, andenes o vagones.", "Puede relacionarse con los espacios cerrados, las multitudes o la sensación de no poder salir.", ["metro", "subterráneo", "tren subterráneo"], "Identificar qué parte del trayecto produce temor ayuda a describirlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un mapa de rutas desde casa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver un vídeo del interior del transporte en una hora tranquila."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Visitar una parada con un adulto sin subir."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con viajar en metro, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con viajar en metro. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoTren: Object.assign(crearFobia("Miedo a viajar en tren", "Miedo situacional al tren", "Transportes", "Temor relacionado con los viajes en tren.", "Puede aparecer en estaciones o durante el trayecto.", "Puede estar relacionado con la velocidad, los espacios concurridos o la falta de control.", ["tren", "trenes", "estación"], "Conviene reconocer las situaciones concretas que provocan inquietud."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Explorar un mapa ferroviario."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver fotos de una estación en un momento tranquilo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mirar un vídeo del interior de un tren en movimiento."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con viajar en tren, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con viajar en tren. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoAutobus: Object.assign(crearFobia("Miedo a viajar en autobús", "Miedo situacional al autobús", "Transportes", "Temor relacionado con los desplazamientos en autobús.", "Puede aparecer al subir, durante el trayecto o en lugares concurridos.", "Puede relacionarse con la sensación de encierro o la dificultad para bajar.", ["autobús", "bus", "guagua"], "Es útil concretar qué aspecto del viaje genera preocupación."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar el trayecto previsto en un mapa."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar fotos del interior de un coche o autobús vacío."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una grabación de un viaje corto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora en pantalla un recorrido virtual o un vídeo breve relacionado con viajar en autobús, sin hacer el trayecto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te resulta cómodo, mira un vídeo completo o simulación digital más larga relacionada con viajar en autobús. No conduzcas ni viajes a solas como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  espacios: {
+    nombre: "Espacios y lugares",
+    descripcion: "Miedos relacionados con determinados espacios o situaciones ambientales.",
+    ramas: {
+      espacios_cerrados: {
+        nombre: "Espacios cerrados",
+        fobias: {
+          claustrofobia: Object.assign(crearFobia("Miedo a los espacios cerrados", "Claustrofobia", "Espacios", "Miedo intenso relacionado con espacios cerrados o con la sensación de estar atrapado.", "Puede aparecer en ascensores, habitaciones pequeñas o túneles.", "Puede relacionarse con la falta de espacio o la dificultad percibida para salir.", ["ascensores", "habitaciones pequeñas", "sitios cerrados"], "Es útil identificar qué características del espacio producen temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar una habitación con puerta y ventanas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una foto de una sala pequeña."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una escena de una película ambientada en un espacio cerrado."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con espacios cerrados y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con espacios cerrados. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoAscensores: Object.assign(crearFobia("Miedo a los ascensores", "Miedo situacional a los ascensores", "Espacios", "Temor relacionado con utilizar ascensores.", "Puede aparecer al entrar, durante el trayecto o al pensar en utilizarlos.", "Puede estar relacionado con el encierro o con el temor a quedarse atrapado.", ["ascensor", "ascensores", "elevador"], "Conviene distinguir el miedo al ascensor de otros miedos relacionados."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Ver una ilustración que explique cómo funciona un ascensor."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un vídeo de un ascensor en funcionamiento."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Visitar el vestíbulo de un edificio con ascensor, sin subir."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con ascensores y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con ascensores. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoTuneles: Object.assign(crearFobia("Miedo a los túneles", "Miedo situacional a los túneles", "Espacios", "Temor relacionado con atravesar túneles.", "Puede aparecer al entrar en un túnel o anticipar el trayecto.", "Puede relacionarse con la oscuridad, el espacio cerrado o la sensación de aislamiento.", ["túneles", "tuneles", "pasos subterráneos"], "Identificar qué elemento del túnel produce inquietud ayuda a comprenderlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer cómo se construye un túnel."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un dibujo de un túnel con sus salidas."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo de un tren atravesando un túnel."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con túneles y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con túneles. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      espacios_abiertos: {
+        nombre: "Espacios abiertos y públicos",
+        fobias: {
+          agorafobia: Object.assign(crearFobia("Miedo a determinados espacios públicos", "Agorafobia", "Espacios", "Trastorno de ansiedad relacionado con situaciones donde escapar o recibir ayuda puede percibirse como difícil.", "Puede relacionarse con el transporte público, espacios abiertos, multitudes o salir de casa.", "No significa simplemente tener miedo a los espacios abiertos.", ["espacios públicos", "multitudes", "salir de casa"], "Anota qué situaciones concretas te cuestan; no significa simplemente tener miedo a espacios abiertos."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Hacer una lista de personas y recursos a quienes pedir ayuda."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Practicar una frase para pedir ayuda."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ubicar al personal del lugar en una visita acompañada."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con determinados espacios públicos y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con determinados espacios públicos. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoPlazas: Object.assign(crearFobia("Miedo a las plazas grandes", "Temor situacional a espacios abiertos", "Espacios", "Temor relacionado con encontrarse en plazas o espacios muy amplios.", "Puede aparecer en lugares abiertos con pocas referencias cercanas.", "Es una descripción de una experiencia, no necesariamente una fobia clínica.", ["plazas", "espacios grandes", "lugares abiertos"], "Conviene identificar qué característica del lugar genera inquietud."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar un parque desde una vista aérea."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una foto de una plaza amplia."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una visita virtual a un espacio abierto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con plazas grandes y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con plazas grandes. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoMultitudes: Object.assign(crearFobia("Miedo a los lugares muy concurridos", "Temor situacional a las multitudes", "Espacios", "Temor relacionado con encontrarse rodeado de muchas personas.", "Puede aparecer en conciertos, centros comerciales o eventos.", "Puede relacionarse con la aglomeración, la falta de espacio o la dificultad para salir.", ["multitudes", "aglomeraciones", "mucha gente"], "Es útil distinguir el miedo a las multitudes del miedo a la evaluación social."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Observar una ilustración de un concierto o partido."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver una grabación de una multitud desde lejos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mirar un evento público por televisión."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con lugares muy concurridos y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con lugares muy concurridos. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      lugares_especificos: {
+        nombre: "Lugares específicos",
+        fobias: {
+          cremofobia: Object.assign(crearFobia("Miedo a los precipicios", "Cremnofobia", "Espacios", "Miedo relacionado con precipicios y bordes elevados.", "Puede aparecer al acercarse a un borde o contemplar una caída.", "Puede solaparse con el miedo a las alturas.", ["precipicios", "bordes", "caídas"], "Identificar si el temor se relaciona con la altura o con el riesgo de caída puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una descripción de un paisaje costero."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración de un acantilado desde lejos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo panorámico filmado desde un sendero protegido."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con precipicios y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con precipicios. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          estenofobia: Object.assign(crearFobia("Miedo a los lugares estrechos", "Estenofobia", "Espacios", "Término utilizado para describir temor a lugares estrechos.", "Puede aparecer en pasillos, espacios reducidos o zonas angostas.", "Puede solaparse con el miedo a los espacios cerrados.", ["lugares estrechos", "pasillos estrechos", "espacios reducidos"], "Es conveniente describir la situación concreta sin asumir un diagnóstico."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar una habitación con puerta y ventanas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una foto de una sala pequeña."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una escena de una película ambientada en un espacio cerrado."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con lugares estrechos y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con lugares estrechos. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoHospitales: Object.assign(crearFobia("Miedo a los hospitales", "Nosocomefobia", "Espacios", "Miedo relacionado con acudir o permanecer en hospitales.", "Puede aparecer al entrar en un hospital o anticipar una visita.", "Puede relacionarse con experiencias médicas, incertidumbre o preocupación por la salud.", ["hospitales", "hospital", "clínicas"], "Comprender qué aspectos del entorno hospitalario producen temor puede ser útil."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué aspecto de hospitales te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mira un plano o foto con salidas visibles."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Explora un recorrido virtual desde casa."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explora un recorrido virtual relacionado con hospitales y localiza las salidas desde la pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Mira un recorrido virtual más completo de un lugar relacionado con hospitales. No te encierres, bloquees salidas ni vayas a lugares aislados como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  sociales: {
+    nombre: "Situaciones sociales",
+    descripcion: "Miedos relacionados con la interacción social y la opinión de otras personas.",
+    ramas: {
+      hablar_en_publico: {
+        nombre: "Hablar y actuar delante de otros",
+        fobias: {
+          glosofobia: Object.assign(crearFobia("Miedo a hablar en público", "Glosofobia", "Sociales", "Miedo intenso relacionado con hablar delante de un grupo.", "Puede aparecer al exponer en clase, dar discursos o intervenir en reuniones.", "Puede relacionarse con el temor a equivocarse o ser juzgado.", ["exponer", "presentaciones", "hablar delante de la clase", "discursos"], "Preparar una exposición y comprender el miedo puede ayudar; si interfiere mucho, conviene buscar orientación."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribir una presentación de tres frases."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Grabar un audio leyéndola sin compartirlo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Presentarla a una persona de confianza."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Explicarla a un grupo pequeño conocido."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Hacer una presentación escolar preparada con el apoyo que permita el docente."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoActuar: Object.assign(crearFobia("Miedo a actuar delante de otras personas", "Temor a la actuación pública", "Sociales", "Temor relacionado con actuar, tocar música o realizar actividades ante un público.", "Puede aparecer antes o durante una actuación.", "Puede relacionarse con la evaluación de los demás.", ["actuar", "tocar delante de gente", "actuaciones"], "Es útil identificar si el miedo aparece por la actividad o por la presencia del público."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Practicar una parte breve a solas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Grabar una interpretación y escucharla después."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Compartirla con una persona de confianza."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Tocar o actuar para un grupo pequeño conocido."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Participar en una muestra o actividad escolar si la persona desea hacerlo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoParticipar: Object.assign(crearFobia("Miedo a participar en clase", "Temor a la participación pública", "Sociales", "Temor relacionado con intervenir o responder en clase.", "Puede aparecer al levantar la mano o responder a una pregunta.", "Puede relacionarse con el miedo a equivocarse o llamar la atención.", ["participar", "responder en clase", "levantar la mano"], "Reconocer los pensamientos asociados puede ayudar a entender esta dificultad."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Anotar una pregunta para la clase."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ensayar la pregunta con alguien de confianza."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Entregarla por escrito al docente."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Hacer una pregunta breve durante una clase tranquila."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Participar con una respuesta o pregunta en una clase habitual."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      evaluacion_social: {
+        nombre: "Ser observado o juzgado",
+        fobias: {
+          escopofobia: Object.assign(crearFobia("Miedo a ser observado", "Escopofobia", "Sociales", "Miedo relacionado con sentirse observado por otras personas.", "Puede aparecer al caminar, comer o realizar actividades delante de otros.", "Puede estar relacionado con la sensación de estar siendo evaluado.", ["ser observado", "miradas", "que me miren"], "Es útil distinguir la sensación de ser observado del miedo a hablar en público."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribir una nota a solas y leerla después."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Completar un ejercicio junto a alguien de confianza sin que mire directamente."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Escribir una frase mientras esa persona está en la misma habitación."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Hacer una actividad escrita en un grupo pequeño."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Completar una tarea habitual en clase, donde otras personas también estén trabajando."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          eritrofobia: Object.assign(crearFobia("Miedo a sonrojarse", "Eritrofobia", "Sociales", "Miedo intenso relacionado con sonrojarse delante de otras personas.", "Puede aparecer en situaciones sociales o al anticipar que uno puede ruborizarse.", "Puede relacionarse con el temor a llamar la atención.", ["sonrojarse", "ruborizarse", "ponerse rojo"], "Comprender el miedo a la reacción de los demás puede ser un primer paso."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una explicación sobre las respuestas normales del cuerpo al nerviosismo."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Anotar qué señales se notan en el cuerpo durante una situación social."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Hablar con alguien de confianza sobre una ocasión en que hubo nervios."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Participar en una conversación aunque se note algo de nerviosismo."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Completar una situación social real sin esperar a sentirse completamente tranquilo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          gelotofobia: Object.assign(crearFobia("Miedo a que se rían de uno", "Gelotofobia", "Sociales", "Temor intenso a convertirse en objeto de burla.", "Puede aparecer en conversaciones, grupos o situaciones de exposición.", "Puede relacionarse con experiencias de ridiculización o inseguridad social.", ["que se rían de mí", "burlas", "reírse de mí"], "Es importante distinguir las burlas reales del temor anticipado a que ocurran."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribir una opinión propia en un diario privado."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Compartirla con una persona de confianza."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Expresar una preferencia sencilla a un pequeño grupo conocido."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Pedir participar en una actividad o proponer una idea."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Afrontar una conversación o situación social real aceptando que no se puede controlar la opinión de los demás."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      relaciones: {
+        nombre: "Relaciones e interacción",
+        fobias: {
+          antropofobia: Object.assign(crearFobia("Miedo a las personas", "Antropofobia", "Sociales", "Término utilizado para describir miedo intenso relacionado con las personas o su presencia.", "Puede aparecer al estar cerca de otras personas o interactuar con ellas.", "Puede solaparse con dificultades de ansiedad social.", ["personas", "gente", "estar con gente"], "Puede ser útil escribir cuándo aparece el miedo y qué situaciones se sienten más cómodas."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Preparar una frase de saludo."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ensayarla con un familiar o amigo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Saludar a una persona nueva en un contexto organizado."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mantener una conversación breve con alguien presentado por un adulto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Participar en una actividad grupal y hablar con una persona nueva a su propio ritmo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoConversar: Object.assign(crearFobia("Miedo a iniciar conversaciones", "Temor a la interacción social", "Sociales", "Temor relacionado con iniciar conversaciones con otras personas.", "Puede aparecer al conocer gente o acercarse a un grupo.", "Puede relacionarse con el temor al rechazo o a no saber qué decir.", ["hablar con desconocidos", "iniciar conversaciones", "conocer gente"], "Identificar los pensamientos que aparecen antes de conversar puede ayudar a comprenderlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribir tres temas neutrales de conversación."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Practicar una pregunta abierta con alguien conocido."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Hacer una pregunta sencilla a un compañero en un momento tranquilo."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Iniciar una conversación breve sobre una actividad compartida."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Conversar unos minutos con alguien del entorno escolar, sin exigirse que salga perfecto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoComer: Object.assign(crearFobia("Miedo a comer delante de otras personas", "Temor situacional a comer en público", "Sociales", "Temor relacionado con comer cuando otras personas pueden observar.", "Puede aparecer en comedores, restaurantes o reuniones.", "Puede relacionarse con la preocupación por ser observado o juzgado.", ["comer en público", "comer delante de gente", "restaurantes"], "Conviene explorar qué aspecto de la situación provoca malestar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Preparar una merienda en compañía de alguien de confianza."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Tomar una bebida con un familiar en una mesa tranquila."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Compartir una comida pequeña con una persona cercana."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Comer con un grupo reducido conocido."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Comer en un comedor escolar o cafetería con compañía elegida, sin forzarse a terminar."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  salud: {
+    nombre: "Salud y procedimientos médicos",
+    descripcion: "Miedos relacionados con la salud, el cuerpo y las intervenciones médicas.",
+    ramas: {
+      procedimientos: {
+        nombre: "Pruebas y procedimientos médicos",
+        fobias: {
+          tripanofobia: Object.assign(crearFobia("Miedo a las agujas e inyecciones", "Tripanofobia", "Salud", "Miedo intenso relacionado con las agujas o las inyecciones.", "Puede aparecer antes de una vacuna, extracción de sangre o inyección.", "Puede relacionarse con el dolor anticipado o experiencias anteriores.", ["agujas", "inyecciones", "vacunas", "pinchazos"], "Si algún día necesitas una vacuna o análisis, anota tus dudas y consulta las opciones de la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Dibujar una caja de material médico cerrada."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración de una aguja dentro de su envoltorio."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo educativo que muestre material sanitario sin uso."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre agujas e inyecciones y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          dentofobia: Object.assign(crearFobia("Miedo al dentista", "Dentofobia", "Salud", "Miedo intenso relacionado con las visitas y tratamientos dentales.", "Puede aparecer al pedir cita, entrar en la consulta o anticipar un tratamiento.", "Puede relacionarse con experiencias anteriores o con el temor al dolor.", ["dentista", "odontólogo", "consulta dental"], "Puedes anotar qué te preocupa y llevar tus preguntas cuando tengas una cita dental."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Mirar un esquema de los dientes y sus nombres."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ver un vídeo de una consulta dental vacía."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Explorar imágenes del consultorio y sus instrumentos guardados."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre dentista y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          hematofobia: Object.assign(crearFobia("Miedo a la sangre", "Hematofobia", "Salud", "Miedo intenso relacionado con la sangre.", "Puede aparecer al ver sangre, heridas o durante pruebas médicas.", "En algunas personas puede acompañarse de respuestas físicas como mareo.", ["sangre", "análisis", "heridas"], "Si este miedo te preocupa ante una prueba necesaria, anota tus preguntas y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una explicación sencilla sobre la sangre."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar un dibujo del sistema circulatorio."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación educativa sobre cómo circula la sangre."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre sangre y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      enfermedades: {
+        nombre: "Enfermedades y síntomas",
+        fobias: {
+          nosofobia: Object.assign(crearFobia("Miedo a padecer enfermedades", "Nosofobia", "Salud", "Miedo intenso a desarrollar una enfermedad.", "Puede aparecer ante síntomas, noticias médicas o la posibilidad de enfermar.", "Puede relacionarse con preocupaciones persistentes sobre la salud.", ["enfermar", "enfermedades", "padecer una enfermedad"], "Si la preocupación ocupa mucho tiempo, anota cuándo aparece y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer información de una fuente sanitaria fiable sobre prevención cotidiana."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ordenar tarjetas sobre hábitos razonables de higiene."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo escolar sobre cómo se propagan algunos gérmenes."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre padecer enfermedades y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          carcinofobia: Object.assign(crearFobia("Miedo al cáncer", "Carcinofobia", "Salud", "Miedo intenso relacionado con la posibilidad de padecer cáncer.", "Puede aparecer ante síntomas, revisiones o información sobre la enfermedad.", "Puede relacionarse con preocupaciones persistentes sobre la salud.", ["cáncer", "tumores", "padecer cáncer"], "Es importante basarse en información sanitaria fiable y evitar la autodiagnosis."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer información de una fuente sanitaria fiable sobre prevención cotidiana."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ordenar tarjetas sobre hábitos razonables de higiene."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver un vídeo escolar sobre cómo se propagan algunos gérmenes."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre cáncer y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          cardiophobia: Object.assign(crearFobia("Miedo a sufrir problemas cardíacos", "Cardiofobia", "Salud", "Temor intenso relacionado con la posibilidad de sufrir un problema cardíaco.", "Puede aparecer ante sensaciones corporales o pensamientos sobre el corazón.", "Puede solaparse con ansiedad relacionada con la salud.", ["corazón", "infarto", "problemas cardíacos"], "Si notas síntomas físicos nuevos o preocupantes, cuéntaselo enseguida a una persona adulta de confianza y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Anota qué parte de sufrir problemas cardíacos te preocupa, sin buscar síntomas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Lee información general, fiable y no gráfica sobre sufrir problemas cardíacos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira un dibujo o animación informativa que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre sufrir problemas cardíacos y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      funciones_corporales: {
+        nombre: "Funciones y sensaciones corporales",
+        fobias: {
+          emetofobia: Object.assign(crearFobia("Miedo a vomitar", "Emetofobia", "Salud", "Miedo intenso relacionado con vomitar o presenciar el vómito.", "Puede aparecer ante náuseas, enfermedades o situaciones donde alguien podría vomitar.", "Puede afectar a la alimentación, los viajes o las actividades cotidianas.", ["vomitar", "vómito", "náuseas", "vomitos"], "Si el miedo afecta a la alimentación o a tus actividades, cuéntaselo a una persona adulta de confianza y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una explicación general sobre las náuseas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Mirar una ilustración neutral del sistema digestivo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación médica no gráfica."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre vomitar y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          disfagia: Object.assign(crearFobia("Miedo a atragantarse", "Fagofobia", "Salud", "Miedo intenso relacionado con tragar o atragantarse.", "Puede aparecer al comer o anticipar la sensación de tragar.", "Debe diferenciarse de problemas físicos de deglución.", ["atragantarse", "tragar", "comer"], "Si existen dificultades reales para tragar, se necesita valoración sanitaria."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer información sobre cómo masticar y comer con calma."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ordenar tarjetas con hábitos seguros durante una comida."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación de deglución normal."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre atragantarse y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          algofobia: Object.assign(crearFobia("Miedo al dolor", "Algofobia", "Salud", "Miedo intenso relacionado con experimentar dolor.", "Puede aparecer al anticipar procedimientos o situaciones que podrían doler.", "Puede influir en decisiones relacionadas con la salud.", ["dolor", "sentir dolor", "sufrir dolor"], "Puedes anotar qué te preocupa y compartirlo antes de una atención sanitaria que necesites."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una explicación breve de un procedimiento común."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Ordenar tarjetas que describan sus pasos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Ver una animación del procedimiento."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Mira una animación o guía ilustrada no gráfica sobre dolor y apunta las preguntas que quieras recordar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si tienes una atención sanitaria necesaria, anota tus dudas y consulta las opciones de ayuda. No hagas pruebas, procedimientos, ayunos, agujas ni exposición a sangre como ejercicio."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  objetos: {
+    nombre: "Objetos y situaciones cotidianas",
+    descripcion: "Miedos relacionados con objetos, sonidos y elementos del día a día.",
+    ramas: {
+      objetos_concretos: {
+        nombre: "Objetos y elementos",
+        fobias: {
+          coulrofobia: Object.assign(crearFobia("Miedo a los payasos", "Coulrofobia", "Objetos", "Miedo relacionado con los payasos.", "Puede aparecer al verlos en persona, imágenes o películas.", "Puede relacionarse con su maquillaje, expresión o apariencia.", ["payasos", "payaso", "clowns"], "Es útil identificar qué características provocan inquietud."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de payasos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de payasos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          eisoptrofobia: Object.assign(crearFobia("Miedo a los espejos", "Eisoptrofobia", "Objetos", "Miedo relacionado con los espejos o con verse reflejado.", "Puede aparecer al utilizar espejos o encontrarlos en determinados lugares.", "Puede tener distintos desencadenantes y no siempre constituye una fobia clínica.", ["espejos", "reflejos", "reflejarse"], "Conviene describir qué aspecto de los espejos produce temor."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de espejos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de espejos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          koumpounofobia: Object.assign(crearFobia("Miedo a los botones", "Koumpounofobia", "Objetos", "Miedo relacionado con los botones de la ropa.", "Puede aparecer al tocar, ver o utilizar botones.", "Puede relacionarse con su textura, forma o apariencia.", ["botones", "botón", "ropa con botones"], "Identificar qué características del objeto generan malestar puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de botones te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de botones."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      sonidos: {
+        nombre: "Sonidos y ruidos",
+        fobias: {
+          fonofobia: Object.assign(crearFobia("Miedo a determinados sonidos", "Fonofobia", "Objetos", "Término que puede referirse a miedo o intolerancia intensa a determinados sonidos.", "Puede aparecer ante ruidos fuertes, repentinos o concretos.", "También se utiliza en contextos médicos para describir sensibilidad al sonido.", ["ruidos", "sonidos fuertes", "sonidos repentinos"], "Es importante diferenciar el miedo al sonido de una sensibilidad auditiva."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de determinados sonidos te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de determinados sonidos."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          ligirofobia: Object.assign(crearFobia("Miedo a los ruidos fuertes", "Ligirofobia", "Objetos", "Miedo relacionado con ruidos intensos o repentinos.", "Puede aparecer ante petardos, globos que explotan o sonidos inesperados.", "Puede relacionarse con la sorpresa o la intensidad del sonido.", ["ruidos fuertes", "petardos", "explosiones", "globos"], "Reconocer qué sonidos generan temor permite comprender mejor la experiencia."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de ruidos fuertes te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de ruidos fuertes."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoAlarmas: Object.assign(crearFobia("Miedo a las alarmas", "Temor situacional a las alarmas", "Objetos", "Temor relacionado con el sonido de alarmas y avisos acústicos.", "Puede aparecer ante alarmas de incendios, despertadores o sirenas.", "Puede relacionarse con su volumen o carácter repentino.", ["alarmas", "sirenas", "despertadores"], "Conviene distinguir el temor al sonido de la preocupación por lo que anuncia."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de alarmas te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de alarmas."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      formas_y_patrones: {
+        nombre: "Formas, patrones y superficies",
+        fobias: {
+          tripofobia: Object.assign(crearFobia("Rechazo o malestar ante patrones de agujeros", "Tripofobia", "Objetos", "Término popular que describe malestar ante grupos de pequeños agujeros o patrones repetitivos.", "Puede aparecer al observar determinadas superficies, imágenes o estructuras.", "No se considera un diagnóstico clínico oficial de fobia.", ["agujeros", "huecos pequeños", "patrones de agujeros"], "Es útil describir el tipo de imagen o patrón que produce malestar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de rechazo o malestar ante patrones de agujeros te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de rechazo o malestar ante patrones de agujeros."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoTexturas: Object.assign(crearFobia("Miedo o rechazo a determinadas texturas", "Temor o aversión a texturas", "Objetos", "Malestar intenso relacionado con tocar o ver determinadas texturas.", "Puede aparecer ante superficies rugosas, pegajosas o irregulares.", "Puede tratarse de una aversión sensorial y no necesariamente de una fobia.", ["texturas", "superficies", "tocar cosas"], "Conviene identificar si predomina el miedo, el rechazo sensorial o ambos."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Describe con palabras qué aspecto de miedo o rechazo a determinadas texturas te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Dibuja una versión sencilla de miedo o rechazo a determinadas texturas."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Mira una ilustración neutral que puedas cerrar."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Observa una foto o vídeo breve desde una pantalla."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Si te apetece, mira otra imagen o vídeo más largo. No manipules herramientas ni objetos peligrosos."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  },
+
+  pensamientos: {
+    nombre: "Miedos relacionados con pensamientos y situaciones",
+    descripcion: "Temores relacionados con el paso del tiempo, la incertidumbre y determinadas ideas.",
+    ramas: {
+      tiempo_y_futuro: {
+        nombre: "Tiempo, futuro y cambios",
+        fobias: {
+          cronofobia: Object.assign(crearFobia("Miedo al paso del tiempo", "Cronofobia", "Pensamientos", "Miedo intenso relacionado con el paso del tiempo.", "Puede aparecer al pensar en el futuro, el envejecimiento o el tiempo disponible.", "Puede estar relacionado con preocupaciones sobre los cambios vitales.", ["tiempo", "paso del tiempo", "futuro"], "Comprender qué significa el paso del tiempo para la persona puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué idea concreta de paso del tiempo te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Lee una explicación neutral relacionada con paso del tiempo."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Haz un dibujo o resumen breve."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Prueba una actividad cotidiana pequeña que te ayude a volver al presente."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige una acción sencilla y segura; no tienes que buscar pensamientos intensos ni completarlo todo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          gerascofobia: Object.assign(crearFobia("Miedo a envejecer", "Gerascofobia", "Pensamientos", "Miedo intenso relacionado con el envejecimiento.", "Puede aparecer al pensar en hacerse mayor o en los cambios asociados a la edad.", "Puede relacionarse con preocupaciones sobre la salud, la autonomía o el futuro.", ["envejecer", "hacerse mayor", "vejez"], "Si afecta a tu bienestar, escribe qué pensamientos se repiten y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué idea concreta de envejecer te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Lee una explicación neutral relacionada con envejecer."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Haz un dibujo o resumen breve."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Prueba una actividad cotidiana pequeña que te ayude a volver al presente."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige una acción sencilla y segura; no tienes que buscar pensamientos intensos ni completarlo todo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoFuturo: Object.assign(crearFobia("Miedo al futuro", "Temor anticipatorio al futuro", "Pensamientos", "Preocupación intensa ante acontecimientos futuros o inciertos.", "Puede aparecer al pensar en estudios, trabajo, relaciones o cambios vitales.", "Es una descripción amplia y no un diagnóstico específico.", ["futuro", "lo que va a pasar", "incertidumbre"], "Distinguir las preocupaciones concretas puede ayudar a comprenderlas."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué idea concreta de futuro te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Lee una explicación neutral relacionada con futuro."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Haz un dibujo o resumen breve."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Prueba una actividad cotidiana pequeña que te ayude a volver al presente."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige una acción sencilla y segura; no tienes que buscar pensamientos intensos ni completarlo todo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      errores_y_decisiones: {
+        nombre: "Errores y decisiones",
+        fobias: {
+          atelofobia: Object.assign(crearFobia("Miedo a no ser suficientemente bueno", "Atelofobia", "Pensamientos", "Miedo intenso a cometer errores o no alcanzar determinados estándares.", "Puede aparecer ante tareas, evaluaciones o decisiones.", "Puede relacionarse con el perfeccionismo y el temor a fallar.", ["errores", "fracasar", "no ser perfecto", "perfeccionismo"], "Reconocer las expectativas que generan presión puede ser útil."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Encontrar un error intencional en un texto y corregirlo."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Compartir un borrador imperfecto con alguien de confianza."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Pedir un comentario concreto sobre un trabajo."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Recibir sugerencias y elegir una para aplicar."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Entregar un trabajo escolar después de revisarlo razonablemente, aceptando que puede mejorarse."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          decidofobia: Object.assign(crearFobia("Miedo a tomar decisiones", "Decidofobia", "Pensamientos", "Temor intenso relacionado con tener que tomar decisiones.", "Puede aparecer incluso ante decisiones cotidianas.", "Puede relacionarse con el miedo a equivocarse o a sus consecuencias.", ["decidir", "tomar decisiones", "elegir"], "Es útil identificar qué consecuencias se temen y cuánto interfieren en la vida diaria."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Escribe qué idea concreta de tomar decisiones te inquieta."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Lee una explicación neutral relacionada con tomar decisiones."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Haz un dibujo o resumen breve."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Prueba una actividad cotidiana pequeña que te ayude a volver al presente."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige una acción sencilla y segura; no tienes que buscar pensamientos intensos ni completarlo todo."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoFracaso: Object.assign(crearFobia("Miedo al fracaso", "Temor al fracaso", "Pensamientos", "Temor intenso a no conseguir un objetivo o cometer errores importantes.", "Puede aparecer ante exámenes, proyectos o retos personales.", "Es una experiencia frecuente que no siempre constituye una fobia clínica.", ["fracasar", "suspender", "fallar", "fracaso"], "Comprender las expectativas y la presión percibida puede ayudar."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer la historia de una persona que aprendió de un intento fallido."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Escribir una meta pequeña cuyo resultado no importe demasiado."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Intentar una actividad nueva y registrar qué se aprendió."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Participar en un reto escolar o recreativo de dificultad moderada."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Volver a intentar una actividad después de un resultado decepcionante, con apoyo y expectativas realistas."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      },
+      muerte_y_perdida: {
+        nombre: "Muerte y pérdida",
+        fobias: {
+          tanatofobia: Object.assign(crearFobia("Miedo a la muerte", "Tanatofobia", "Pensamientos", "Miedo intenso relacionado con la muerte o la idea de morir.", "Puede aparecer al pensar en la mortalidad o en la pérdida de seres queridos.", "Puede generar preocupación persistente.", ["muerte", "morir", "fallecer"], "Si estos pensamientos te angustian con frecuencia, cuéntaselo a una persona adulta de confianza y consulta la sección Ayuda."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una historia infantil o juvenil sobre cambios y pérdidas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Escribir preguntas sobre el tema y elegir cuáles hablar con un adulto."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Conversar con una persona de confianza sobre recuerdos y preocupaciones."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Visitar un espacio de recuerdo tranquilo si la familia lo considera adecuado."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"No hace falta buscar imágenes ni situaciones relacionadas con la muerte. Puedes volver a una actividad cotidiana que te resulte tranquila o consultar la sección Ayuda si estos pensamientos te angustian."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoPerder: Object.assign(crearFobia("Miedo a perder a seres queridos", "Temor a la pérdida", "Pensamientos", "Preocupación intensa ante la posibilidad de perder a personas importantes.", "Puede aparecer al separarse de familiares o imaginar situaciones futuras.", "No siempre constituye una fobia y puede relacionarse con ansiedad de separación.", ["perder a alguien", "familia", "seres queridos"], "Es importante comprender cómo afecta este temor a las relaciones y actividades cotidianas."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Leer una historia infantil o juvenil sobre cambios y pérdidas."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Escribir preguntas sobre el tema y elegir cuáles hablar con un adulto."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Conversar con una persona de confianza sobre recuerdos y preocupaciones."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Visitar un espacio de recuerdo tranquilo si la familia lo considera adecuado."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"No hace falta buscar imágenes ni situaciones relacionadas con la muerte. Puedes volver a una actividad cotidiana que te resulte tranquila o consultar la sección Ayuda si estos pensamientos te angustian."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          }),
+          miedoSoledad: Object.assign(crearFobia("Miedo a quedarse solo", "Temor a la soledad", "Pensamientos", "Temor intenso relacionado con estar solo o separado de personas importantes.", "Puede aparecer al quedarse en casa o separarse de familiares.", "Puede relacionarse con experiencias previas o ansiedad de separación.", ["estar solo", "quedarse solo", "soledad"], "Identificar cuándo aparece el miedo puede ayudar a comprenderlo."), {
+            etapasExposicion: [
+              {"porcentaje":20,"nivel":20,"titulo":"20% · Primer acercamiento","descripcion":"Completar una actividad individual mientras alguien de confianza está en la misma habitación."},
+              {"porcentaje":40,"nivel":40,"titulo":"40% · Explorar una representación","descripcion":"Hacer un pasatiempo con esa persona en otra parte de la casa."},
+              {"porcentaje":60,"nivel":60,"titulo":"60% · Conocer un poco más","descripcion":"Pasar un breve rato en una habitación cercana a un adulto."},
+              {"porcentaje":80,"nivel":80,"titulo":"80% · Probar otra forma","descripcion":"Escuchar música o leer a solas durante un tiempo acordado, sabiendo dónde está el adulto."},
+              {"porcentaje":100,"nivel":100,"titulo":"100% · Elegir un paso seguro","descripcion":"Elige una actividad tranquila en tu espacio habitual y dentro de las normas de casa. No tienes que quedarte sin apoyo como reto."}
+            ],
+            avisoExploracion: "Ideas informativas y opcionales; no son tareas obligatorias. Puedes saltarte cualquier paso o parar. No pruebes situaciones peligrosas ni procedimientos médicos. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda. No todos los términos de la lista son diagnósticos clínicos."
+          })
+        }
+      }
+    }
+  }
+};
+
+
+
+
+ 
+/* =========================
+   4. MAPA MENTAL
+========================= */
+
+const contenedorCategorias =
+  document.getElementById('categorias');
+
+const contenedorRamas =
+  document.getElementById('ramas');
+
+const ficha =
+  document.getElementById('ficha');
+
+let rutaActual = [];
+
+function iniciarCatalogo() {
+
+  contenedorCategorias.innerHTML = '';
+
+  Object.keys(catalogo).forEach(id => {
+
+    const categoria = catalogo[id];
+
+    const boton = document.createElement('button');
+    boton.className = 'categoria';
+
+    boton.innerHTML = `
+      ${categoria.nombre}
+      <small>${categoria.descripcion}</small>
+    `;
+
+    boton.onclick = () => {
+      abrirCategoria(id, boton);
+    };
+
+    contenedorCategorias.appendChild(boton);
+  });
+}
+
+function abrirCategoria(id, boton) {
+
+  rutaActual = [id];
+
+  document.querySelectorAll('.categoria')
+    .forEach(elemento => {
+      elemento.classList.remove('seleccionada');
+    });
+
+  boton.classList.add('seleccionada');
+
+  const categoria = catalogo[id];
+
+  mostrarRamas(
+    categoria.ramas,
+    categoria.nombre,
+    1
+  );
+}
+
+function mostrarRamas(objeto, titulo, nivel) {
+
+  contenedorRamas.classList.remove('oculto');
+  ficha.classList.add('oculto');
+
+  contenedorRamas.innerHTML = '';
+
+  const encabezado = document.createElement('h3');
+  encabezado.textContent = titulo;
+  contenedorRamas.appendChild(encabezado);
+
+  const descripcion = document.createElement('p');
+  descripcion.textContent =
+    'Selecciona una subcategoría para continuar.';
+
+  contenedorRamas.appendChild(descripcion);
+
+  Object.keys(objeto).forEach(id => {
+
+    const elemento = objeto[id];
+
+    const boton = document.createElement('button');
+    boton.className = 'rama';
+
+    boton.innerHTML = `
+      <strong>${elemento.nombre}</strong>
+      <small>${elemento.descripcion || 'Ver información'}</small>
+    `;
+
+    boton.onclick = () => {
+
+      rutaActual.push(id);
+
+      if (elemento.fobias) {
+
+        mostrarFobias(
+          elemento.fobias,
+          elemento.nombre
+        );
+
+      } else if (elemento.ramas) {
+
+        mostrarRamas(
+          elemento.ramas,
+          elemento.nombre,
+          nivel + 1
+        );
+
+      }
+    };
+
+    contenedorRamas.appendChild(boton);
+  });
+
+  mostrarMigas();
+}
+
+function mostrarFobias(objeto, titulo) {
+
+  contenedorRamas.innerHTML = '';
+
+  const encabezado = document.createElement('h3');
+  encabezado.textContent = titulo;
+
+  contenedorRamas.appendChild(encabezado);
+
+  const descripcion = document.createElement('p');
+  descripcion.textContent =
+    'Selecciona una fobia para consultar su ficha.';
+
+  contenedorRamas.appendChild(descripcion);
+
+  Object.keys(objeto).forEach(id => {
+
+    const fobia = objeto[id];
+
+    const boton = document.createElement('button');
+    boton.className = 'rama';
+
+    boton.innerHTML = `
+      <strong>${fobia.nombre}</strong>
+      <small>${fobia.categoria}</small>
+    `;
+
+    boton.onclick = () => mostrarFicha(id, fobia);
+
+    contenedorRamas.appendChild(boton);
+  });
+
+  mostrarMigas();
+}
+
+
+/* =========================
+   5. FICHAS DE FOBIAS
+========================= */
+
+function mostrarFicha(id, fobia) {
+
+  ficha.classList.remove('oculto');
+
+  ficha.innerHTML = `
+    <span class="etiqueta">${fobia.categoria}</span>
+    <h2>${fobia.nombre}</h2>
+    <p><strong>Nombre técnico o término habitual:</strong> ${fobia.nombreTecnico}</p>
+
+    <div class="ficha-seccion">
+      <h3>¿Qué significa?</h3>
+      <p>${fobia.definicion}</p>
+    </div>
+    <div class="ficha-seccion">
+      <h3>Manifestaciones habituales</h3>
+      <p>${fobia.manifestaciones}</p>
+    </div>
+    <div class="ficha-seccion">
+      <h3>Posibles factores relacionados</h3>
+      <p>${fobia.contexto}</p>
+    </div>
+    <div class="ficha-seccion">
+      <h3>Una idea para empezar</h3>
+      <p>${fobia.ayuda}</p>
+    </div>
+    <div class="ficha-seccion">
+      <h3>Ideas opcionales para explorar a tu ritmo</h3>
+      <p>Los números ordenan ideas de menor a mayor. No son una puntuación ni una meta. Puedes saltarte cualquier paso o parar.</p>
+      <div class="exposicion-lista">
+        ${(fobia.etapasExposicion || []).map(etapa => `
+          <article class="exposicion-nivel">
+            <span class="exposicion-porcentaje">${etapa.porcentaje}%</span>
+            <div class="exposicion-pista" aria-hidden="true"><span style="width:${etapa.porcentaje}%"></span></div>
+            <h4>${etapa.titulo}</h4>
+            <p>${etapa.descripcion}</p>
+          </article>
+        `).join('')}
+      </div>
+      <div class="exposicion-aviso">${fobia.avisoExploracion || 'Son ideas informativas, no tareas obligatorias. Si algo te angustia demasiado, haz una pausa y consulta la sección Ayuda.'}</div>
+    </div>
+    <div class="aviso">
+      Esta página es informativa. Tener miedo a algo no significa necesariamente tener una fobia, y no todos los términos de la lista son diagnósticos clínicos.
+    </div>
+    <button class="boton-secundario" onclick="volverAlMapa()">← Volver al catálogo</button>
+  `;
+
+  ficha.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function volverAlMapa() {
+  ficha.classList.add('oculto');
+  contenedorRamas.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+
+/* =========================
+   6. MIGAS DE PAN
+========================= */
+
+function mostrarMigas() {
+
+  const anterior = document.getElementById('migas');
+
+  if (anterior) anterior.remove();
+
+  const migas = document.createElement('div');
+  migas.id = 'migas';
+  migas.className = 'migas';
+
+  migas.textContent = 'Ruta: Fobias';
+
+  rutaActual.forEach(id => {
+
+    const boton = document.createElement('button');
+
+    let nombre = id;
+
+    if (catalogo[id]) {
+      nombre = catalogo[id].nombre;
+    } else {
+      nombre = buscarNombreRuta(id);
+    }
+
+    boton.textContent = ' › ' + nombre;
+
+    boton.onclick = () => {
+
+      if (rutaActual[0] === id) {
+        iniciarCatalogo();
+        contenedorRamas.classList.add('oculto');
+        ficha.classList.add('oculto');
+      }
+    };
+
+    migas.appendChild(boton);
+  });
+
+  contenedorRamas.prepend(migas);
+}
+
+function buscarNombreRuta(id) {
+
+  for (const categoria of Object.values(catalogo)) {
+
+    if (categoria.ramas[id]) {
+      return categoria.ramas[id].nombre;
+    }
+
+    for (const rama of Object.values(categoria.ramas)) {
+
+      if (rama.ramas && rama.ramas[id]) {
+        return rama.ramas[id].nombre;
+      }
+    }
+  }
+
+  return id;
+}
+
+
+/* =========================
+   7. BUSCADOR DE FOBIAS
+========================= */
+
+const buscador = document.getElementById('buscador');
+const resultados = document.getElementById('resultados');
+
+function obtenerTodasLasFobias() {
+
+  const lista = [];
+
+  Object.values(catalogo).forEach(categoria => {
+
+    Object.values(categoria.ramas).forEach(rama => {
+
+      Object.entries(rama.fobias).forEach(([id, fobia]) => {
+
+        lista.push({
+          id,
+          fobia,
+          categoria: categoria.nombre,
+          rama: rama.nombre
+        });
+
+      });
+
+      if (rama.ramas) {
+
+        Object.values(rama.ramas).forEach(subrama => {
+
+          Object.entries(subrama.fobias || {}).forEach(([id, fobia]) => {
+
+            lista.push({
+              id,
+              fobia,
+              categoria: categoria.nombre,
+              rama: subrama.nombre
+            });
+
+          });
+
+        });
+
+      }
+
+    });
+
+  });
+
+  return lista;
+}
+
+function buscarFobias() {
+
+  const texto = buscador.value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  resultados.innerHTML = '';
+
+  if (texto.length === 0) {
+    resultados.classList.add('oculto');
+    return;
+  }
+
+  const coincidencias = obtenerTodasLasFobias()
+    .filter(elemento => {
+
+      const nombre = elemento.fobia.nombre
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      const categoria = elemento.fobia.categoria
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      return nombre.includes(texto) ||
+             categoria.includes(texto);
+
+    });
+
+  resultados.classList.remove('oculto');
+
+  if (coincidencias.length === 0) {
+
+    resultados.innerHTML =
+      '<div class="vacio">No se encontraron coincidencias.</div>';
+
+    return;
+  }
+
+  coincidencias.forEach(elemento => {
+
+    const boton = document.createElement('button');
+    boton.className = 'resultado';
+
+    const nombre = document.createElement('strong');
+    nombre.textContent = elemento.fobia.nombre;
+
+    const detalle = document.createElement('small');
+    detalle.textContent =
+      elemento.categoria + ' · ' + elemento.fobia.categoria;
+
+    boton.appendChild(nombre);
+    boton.appendChild(detalle);
+
+    boton.onclick = () => {
+
+      mostrarFicha(elemento.id, elemento.fobia);
+
+      buscador.value = '';
+      resultados.classList.add('oculto');
+
+      contenedorRamas.classList.add('oculto');
+
+      ficha.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    };
+
+    resultados.appendChild(boton);
+  });
+}
+
+
+/* =========================
+   8. INICIALIZACIÓN
+========================= */
+
+iniciarCatalogo();
+
+</script>
+
+</body>
+</html>
+
